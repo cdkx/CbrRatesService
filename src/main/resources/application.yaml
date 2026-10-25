@@ -52,6 +52,11 @@ management:
       export:
         enabled: true
   metrics:
+    tags:
+      application: ${spring.application.name}
     distribution:
       percentiles-histogram:
         "[http.server.requests]": true
+  endpoint:
+    health:
+      show-details: always

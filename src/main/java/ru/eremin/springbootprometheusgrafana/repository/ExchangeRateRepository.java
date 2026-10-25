@@ -1,5 +1,6 @@
 package ru.eremin.springbootprometheusgrafana.repository;
 
+import io.micrometer.core.annotation.Timed;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -35,6 +36,7 @@ public interface ExchangeRateRepository extends JpaRepository<ExchangeRate, Long
             @Param("to") LocalDate to
     );
 
+    @Timed("findByCurrencyAndDateRangeWithCurrency_method")
     @Query("""
             SELECT er FROM ExchangeRate er
             JOIN FETCH er.currency
