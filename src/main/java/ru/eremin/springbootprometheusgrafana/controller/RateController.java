@@ -1,6 +1,5 @@
 package ru.eremin.springbootprometheusgrafana.controller;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,10 +14,13 @@ import java.util.List;
 
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/v1/rates")
 public class RateController {
     private final RatesService ratesService;
+
+    public RateController(RatesService ratesService) {
+        this.ratesService = ratesService;
+    }
 
     @GetMapping
     public ResponseEntity<List<RateDto>> getRates(

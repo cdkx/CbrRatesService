@@ -7,16 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 
 @Entity
 @Table(name = "currency")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class Currency {
 
     @Id
@@ -39,4 +33,67 @@ public class Currency {
 
     @Column(name = "name")
     private String name;
+
+    public Currency(String numCode, Long id, String cbrId, String charCode, String name) {
+        this.numCode = numCode;
+        this.id = id;
+        this.cbrId = cbrId;
+        this.charCode = charCode;
+        this.name = name;
+    }
+
+    public Currency() {
+    }
+
+    public String getNumCode() {
+        return numCode;
+    }
+
+    public void setNumCode(String numCode) {
+        this.numCode = numCode;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCbrId() {
+        return cbrId;
+    }
+
+    public void setCbrId(String cbrId) {
+        this.cbrId = cbrId;
+    }
+
+    public String getCharCode() {
+        return charCode;
+    }
+
+    public void setCharCode(String charCode) {
+        this.charCode = charCode;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Currency currency)) return false;
+
+        return id.equals(currency.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
 }

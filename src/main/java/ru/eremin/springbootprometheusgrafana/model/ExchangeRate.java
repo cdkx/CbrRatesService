@@ -11,10 +11,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -25,10 +21,6 @@ import java.time.LocalDate;
 @Table(name = "exchange_rate", uniqueConstraints = {
         @UniqueConstraint(columnNames = {"currency_id", "rate_date"})
 })
-@Setter
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
 public class ExchangeRate {
 
     @Id
@@ -58,5 +50,68 @@ public class ExchangeRate {
             return BigDecimal.ZERO;
         }
         return value.divide(BigDecimal.valueOf(nominal), 10, RoundingMode.HALF_UP);
+    }
+
+    public ExchangeRate(Long id, Integer nominal, Currency currency, LocalDate rateDate, BigDecimal value) {
+        this.id = id;
+        this.nominal = nominal;
+        this.currency = currency;
+        this.rateDate = rateDate;
+        this.value = value;
+    }
+
+    public ExchangeRate() {
+    }
+
+    public LocalDate getRateDate() {
+        return rateDate;
+    }
+
+    public void setRateDate(LocalDate rateDate) {
+        this.rateDate = rateDate;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Currency getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(Currency currency) {
+        this.currency = currency;
+    }
+
+    public Integer getNominal() {
+        return nominal;
+    }
+
+    public void setNominal(Integer nominal) {
+        this.nominal = nominal;
+    }
+
+    public BigDecimal getValue() {
+        return value;
+    }
+
+    public void setValue(BigDecimal value) {
+        this.value = value;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof ExchangeRate that)) return false;
+
+        return id.equals(that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
     }
 }
