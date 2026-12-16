@@ -2,8 +2,8 @@ package ru.eremin.springbootprometheusgrafana.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import ru.eremin.springbootprometheusgrafana.dto.RateDto;
 import ru.eremin.springbootprometheusgrafana.model.ExchangeRate;
-import ru.eremin.springbootprometheusgrafana.model.dto.RateDto;
 
 import java.util.List;
 

@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import ru.eremin.springbootprometheusgrafana.model.dto.RateDto;
+import ru.eremin.springbootprometheusgrafana.dto.RateDto;
 import ru.eremin.springbootprometheusgrafana.service.RatesService;
 
 import java.time.LocalDate;

@@ -105,13 +105,16 @@ public class ExchangeRate {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof ExchangeRate that)) return false;
-
-        return id.equals(that.id);
+        if (this == o) {
+            return true;
+        }
+        return o instanceof ExchangeRate other
+                && getId() != null
+                && getId().equals(other.getId());
     }
 
     @Override
     public int hashCode() {
-        return id.hashCode();
+        return ExchangeRate.class.hashCode();
     }
 }

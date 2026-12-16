@@ -1,4 +1,4 @@
-package ru.eremin.springbootprometheusgrafana.model.dto;
+package ru.eremin.springbootprometheusgrafana.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

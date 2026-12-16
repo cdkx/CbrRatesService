@@ -1,6 +1,6 @@
 package ru.eremin.springbootprometheusgrafana.service;
 
-import ru.eremin.springbootprometheusgrafana.model.dto.RateDto;
+import ru.eremin.springbootprometheusgrafana.dto.RateDto;
 
 import java.time.LocalDate;
 import java.util.List;

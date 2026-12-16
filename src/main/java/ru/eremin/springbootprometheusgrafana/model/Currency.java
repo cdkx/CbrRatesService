@@ -87,13 +87,16 @@ public class Currency {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Currency currency)) return false;
-
-        return id.equals(currency.id);
+        if (this == o) {
+            return true;
+        }
+        return o instanceof Currency other
+                && getId() != null
+                && getId().equals(other.getId());
     }
 
     @Override
     public int hashCode() {
-        return id.hashCode();
+        return Currency.class.hashCode();
     }
 }
